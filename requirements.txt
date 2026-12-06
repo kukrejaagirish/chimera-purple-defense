@@ -1,0 +1,2 @@
+# Zero mandatory external runtime dependencies for standard usage.
+Pillow>=9.0.0
