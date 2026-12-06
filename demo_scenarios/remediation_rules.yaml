@@ -1,0 +1,30 @@
+# Auto-generated CHIMERA Sigma Remediation Rules Catalog
+# Author: Mr. Girish Ramesh Kukreja
+
+rules:
+  - id: SIG-CHIMERA-SQLI-001
+    technique: T1190
+    title: Web Application SQL Injection Detection
+    status: active
+    severity: critical
+    action:
+      containment: WAF block rule AWSManagedRulesSQLiRuleSet
+      iptables: iptables -I INPUT -s 198.51.100.23 -j DROP
+
+  - id: SIG-CHIMERA-REVSH-002
+    technique: T1059.004
+    title: Unix Interactive Reverse Shell Drop
+    status: active
+    severity: critical
+    action:
+      containment: Terminate process group, isolate host network interface
+      iptables: iptables -I OUTPUT -d 198.51.100.23 -j DROP
+
+  - id: SIG-CHIMERA-IMDS-003
+    technique: T1552.005
+    title: AWS IMDSv1 Uncredentialed Metadata Query
+    status: active
+    severity: high
+    action:
+      containment: Enforce IMDSv2 token requirement via AWS CLI
+      command: aws ec2 modify-instance-metadata-options --instance-id $INSTANCE_ID --http-tokens required --http-endpoint enabled
