@@ -15,19 +15,19 @@
 Below are live execution artifacts from CHIMERA's autonomous purple team runs:
 
 ### 1. Full Autonomous Purple Team Campaign Run
-[![Full Autonomous Purple Team Campaign](https://airtap.ai/files/blob_2lfx6VqvhOpl9ZpFPv1VwYGkpCCs/chimera_full_campaign.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
+[![Full Autonomous Purple Team Campaign](docs/images/chimera_full_campaign.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
 *End-to-end execution of full attack chain (SQLi, Reverse Shell, AWS IMDS, Lateral Movement, Cryptomining, Persistence), real-time detection, and auto-generated Sigma / IPTables remediations.*
 
 ### 2. Red Team Adversary Emulation & Kill Chain Payloads
-[![Red Team Adversary Emulation & Kill Chain Payloads](https://airtap.ai/files/blob_5UqWzc359Zc2kf8BJw1lnDpiChWy/chimera_red_emulation.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
+[![Red Team Adversary Emulation & Kill Chain Payloads](docs/images/chimera_red_emulation.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
 *Simulating advanced threat actor techniques across MITRE ATT&CK Enterprise Matrix with real-time IOC payload logging.*
 
 ### 3. White Hat Auto-Remediation & Sigma Rule Synthesis
-[![White Hat Auto-Remediation & Sigma Rule Generation](https://airtap.ai/files/blob_YuIiyE2jBrLprd5NKjFGGrqqxlHO/chimera_white_remediation.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
+[![White Hat Auto-Remediation & Sigma Rule Generation](docs/images/chimera_white_remediation.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
 *Automated synthesis of standardized SIEM Sigma detection signatures and host-level IPTables packet filtering drops.*
 
 ### 4. Unit Test Verification & NIST CSF Resilience Scorecard
-[![Unit Test Verification & NIST CSF Resilience Scorecard](https://airtap.ai/files/blob_2xIgiZP7Ht3zi7tXbPpGcnKK9D1E/chimera_resilience_scorecard.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
+[![Unit Test Verification & NIST CSF Resilience Scorecard](docs/images/chimera_resilience_scorecard.png)](https://github.com/kukrejaagirish/chimera-purple-defense#-operational-telemetry--purple-team-scorecards)
 *Zero-failure unit test verification suite (12/12 passing) validating Red emulation, Blue detection, White remediation, and NIST CSF v2.0 scorecard metrics.*
 
 ---
