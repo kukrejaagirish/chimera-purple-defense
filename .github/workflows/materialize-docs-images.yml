@@ -1,0 +1,31 @@
+name: materialize-docs-images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download screenshots into docs/images
+        run: |
+          set -euo pipefail
+          mkdir -p docs/images
+          curl -sSL -f -o docs/images/chimera_full_campaign.png "https://airtap.ai/files/blob_2lfx6VqvhOpl9ZpFPv1VwYGkpCCs/chimera_full_campaign.png"
+          curl -sSL -f -o docs/images/chimera_red_emulation.png "https://airtap.ai/files/blob_5UqWzc359Zc2kf8BJw1lnDpiChWy/chimera_red_emulation.png"
+          curl -sSL -f -o docs/images/chimera_white_remediation.png "https://airtap.ai/files/blob_YuIiyE2jBrLprd5NKjFGGrqqxlHO/chimera_white_remediation.png"
+          curl -sSL -f -o docs/images/chimera_resilience_scorecard.png "https://airtap.ai/files/blob_2xIgiZP7Ht3zi7tXbPpGcnKK9D1E/chimera_resilience_scorecard.png"
+          for f in docs/images/*.png; do
+            sig=$(head -c 8 "$f" | od -An -tx1 | tr -d ' \n')
+            [ "$sig" = "89504e470d0a1a0a" ] || { echo "not a png: $f"; exit 1; }
+            echo "$f $(stat -c%s "$f") bytes"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/images
+          git commit -m "docs: add terminal screenshots to docs/images"
+          git push
